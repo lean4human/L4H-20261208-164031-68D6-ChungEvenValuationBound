@@ -24,6 +24,30 @@
           "value": "由推论 3.6，这个上界等价于问每个偶数异常行的整数商 G(n)/(np) 是否都不含素数的三次幂因子。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 6 the band has no coprime index and its gcd is zero, so the positive-integer valuation does not apply. The prime q may equal p, in which case the baseline includes the factor p. The upper bound is inclusive.",
+        "correspondence": {
+          "conclusion": "The natural-number excess of the q-adic valuation of G(n) over that of np is at most 2 for every prime q.",
+          "correspondence": "The Lean maximum predicate binds the same P, p, and e throughout. Its strict band is the finite image of the coprime indices under Nat.choose n. Its gcd is positive by Lemma 1.1, and the natural subtraction agrees with the valuation difference by Corollary 3.6.",
+          "definitions": "Section 1, pp. 2–3, defines the largest prime power P = p^e, b(n) = n − P, and the strict coprime central band. Theorem 4.3 gives the excess valuation formula, and the third question uses it for every prime q.",
+          "hypotheses": "The original standing domain n > 2 and n ≠ 6 is explicit at the start of §3, p. 4. The Problem requires even n, excludes prime powers, and restricts to G(n) ≠ np.",
+          "reviewer": "site-review-Nb-vIw4_1wJDA30Gs54L9wvrI6qZaphQWzo9WhLMVN4",
+          "scope": "The frozen proposition covers the entire third question. The first clause concerns classification, the second concerns infinitude outside 2^r + 2, and Conjectures 5.1–5.3 address other propositions.",
+          "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, printed p. 11, unnumbered Problem, third question. The preceding two clauses identify the even exceptional rows and ask about infinitude outside the family 2^r + 2."
+        },
+        "dependencies": "The frozen proposition imports only Mathlib. The source interpretation uses Lemma 1.1 for positivity and Corollary 3.6 for divisibility. Theorem 4.5 and the finite computation give partial evidence.",
+        "domains": "Natural row, lower index, prime-power witnesses and valuation prime. The source integer indices lie between 1 and n − 1 by P ≤ n and strictness.",
+        "evidence": {
+          "audit_sha256": "91bffaa2ffa6555650e28d4678482e6400431f2fcf3c6b648217e7dd2dac845d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2ffacadbbce38cfb099334f877c3e20ee87bf3c37ff2efbe67f7f9e6cea4556"
+        },
+        "nonvacuity": "For n = 10 the largest prime power is 9, the admissible indices are 3 and 7, G(n) = 120, np = 30 and δ₂(n) = 2.",
+        "preparer": "site-publication-3971802a4fa01d028f33bb948bf445e50f0ae163",
+        "reviewer": "site-review-Nb-vIw4_1wJDA30Gs54L9wvrI6qZaphQWzo9WhLMVN4",
+        "source_sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb",
+        "target_digest": "0286fb77cccc1dacec1c66be0081fc7d4130f406796bc93949186e3a75841e70"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "3971802a4fa01d028f33bb948bf445e50f0ae163",
         "sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0286fb77cccc1dacec1c66be0081fc7d4130f406796bc93949186e3a75841e70"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n>2$ be an even integer with $n\\ne 6$ and suppose $n$ is not a prime power.",
+      "id": "eligible-even-rows",
+      "lean_fragment": "∀ n : ℕ, 2 < n → n ≠ 6 → Even n → ¬ IsPrimePow n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$.",
+      "id": "largest-prime-power",
+      "lean_fragment": "p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\},\\qquad G(n)=\\gcd B_1(n).$",
+      "id": "central-coprime-gcd",
+      "lean_fragment": "n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\delta_q(n)=\\nu_q(G(n))-\\nu_q(np).$",
+      "id": "extra-valuation",
+      "lean_fragment": "padicValNat q ((chungB1 n P).gcd id) - padicValNat q (n * p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $G(n)\\ne np$, is $\\delta_q(n)\\le 2$ for every prime $q$?",
+      "id": "uniform-upper-bound",
+      "lean_fragment": "∀ q : ℕ, q.Prime → chungExtraValuation n P p q ≤ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3971802a4fa01d028f33bb948bf445e50f0ae163",
+  "reading": {
+    "en": {
+      "contribution": "For every exceptional even row in the standing domain, the third question asks whether the excess valuation is at most two at every prime, or equivalently whether the quotient is cube-free.",
+      "credit": "Chan-Liang Chung posed the question in §5, p. 11 of arXiv:2612.11603v1 (7 December 2026). Chung proves the baseline divisibility in Corollary 3.6 and computes the 2-adic valuation for the family 2^r + 2 in Theorem 4.5.",
+      "motivation": "For non-prime-power rows, Corollary 3.6 shows that np divides the gcd of the central binomial coefficients with coprime indices. The question asks how large each prime exponent in the quotient can be.",
+      "statement": "Let $n>2$ be an even integer with $n\\ne 6$ and suppose $n$ is not a prime power. Let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$. Set\n\n$$B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\},\\qquad G(n)=\\gcd B_1(n).$$\n\nFor every prime $q$, let $\\nu_q(m)$ be the exponent of $q$ in the positive integer $m$, and set\n\n$$\\delta_q(n)=\\nu_q(G(n))-\\nu_q(np).$$\n\nIf $G(n)\\ne np$, is $\\delta_q(n)\\le 2$ for every prime $q$?",
+      "title": "Chung’s extra valuation bound for exceptional even rows"
+    },
+    "zh": {
+      "contribution": "第三问询问在原文定义域内，每个偶数异常行的额外赋值是否在所有素数处都至多为 2。等价地，最大公因数与 np 的商是否都不含素数的三次幂因子。",
+      "credit": "Chan-Liang Chung 在 2026 年 12 月 7 日的 arXiv:2612.11603v1 第 5 节第 11 页提出此问。他在推论 3.6 证明基准整除性，并在定理 4.5 确定了 2^r + 2 族的 2 进赋值。",
+      "motivation": "推论 3.6 证明，在非素数幂行中，互素中心带二项式系数的最大公因数是 np 的倍数。原题考察商中各素因子的指数。",
+      "statement": "设 $n>2$ 为偶整数，$n\\ne 6$，且 $n$ 不是素数幂。设 $P=p^e$ 为不超过 $n$ 的最大素数幂，其中 $p$ 为素数，$e\\ge 1$。定义\n\n$$B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\},\\qquad G(n)=\\gcd B_1(n).$$\n\n对每个素数 $q$，以 $\\nu_q(m)$ 表示正整数 $m$ 的素因子 $q$ 的指数，并定义\n\n$$\\delta_q(n)=\\nu_q(G(n))-\\nu_q(np).$$\n\n若 $G(n)\\ne np$，是否对每个素数 $q$ 都有 $\\delta_q(n)\\le 2$？",
+      "title": "Chung 关于偶数异常行的额外赋值上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-164031-68D6-ChungEvenValuationBound",
+  "review_scope": {
+    "boundary_cases": "At n = 6 the band has no coprime index and its gcd is zero, so the positive-integer valuation does not apply. The prime q may equal p, in which case the baseline includes the factor p. The upper bound is inclusive.",
+    "correspondence": {
+      "conclusion": "The natural-number excess of the q-adic valuation of G(n) over that of np is at most 2 for every prime q.",
+      "correspondence": "The Lean maximum predicate binds the same P, p, and e throughout. Its strict band is the finite image of the coprime indices under Nat.choose n. Its gcd is positive by Lemma 1.1, and the natural subtraction agrees with the valuation difference by Corollary 3.6.",
+      "definitions": "Section 1, pp. 2–3, defines the largest prime power P = p^e, b(n) = n − P, and the strict coprime central band. Theorem 4.3 gives the excess valuation formula, and the third question uses it for every prime q.",
+      "hypotheses": "The original standing domain n > 2 and n ≠ 6 is explicit at the start of §3, p. 4. The Problem requires even n, excludes prime powers, and restricts to G(n) ≠ np.",
+      "reviewer": "site-review-Nb-vIw4_1wJDA30Gs54L9wvrI6qZaphQWzo9WhLMVN4",
+      "scope": "The frozen proposition covers the entire third question. The first clause concerns classification, the second concerns infinitude outside 2^r + 2, and Conjectures 5.1–5.3 address other propositions.",
+      "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, printed p. 11, unnumbered Problem, third question. The preceding two clauses identify the even exceptional rows and ask about infinitude outside the family 2^r + 2."
+    },
+    "dependencies": "The frozen proposition imports only Mathlib. The source interpretation uses Lemma 1.1 for positivity and Corollary 3.6 for divisibility. Theorem 4.5 and the finite computation give partial evidence.",
+    "domains": "Natural row, lower index, prime-power witnesses and valuation prime. The source integer indices lie between 1 and n − 1 by P ≤ n and strictness.",
+    "nonvacuity": "For n = 10 the largest prime power is 9, the admissible indices are 3 and 7, G(n) = 120, np = 30 and δ₂(n) = 2.",
+    "preparer": "site-publication-3971802a4fa01d028f33bb948bf445e50f0ae163",
+    "reviewer": "site-review-Nb-vIw4_1wJDA30Gs54L9wvrI6qZaphQWzo9WhLMVN4",
+    "source_sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb",
+    "target_digest": "0286fb77cccc1dacec1c66be0081fc7d4130f406796bc93949186e3a75841e70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "arXiv:2612.11603v1, §5, p. 11, unnumbered Problem, third question",
+    "path": "README.md",
+    "prior_credit": "Chung asks the question and gives the baseline divisibility in Corollary 3.6. Theorem 4.5 gives an exact 2-adic valuation for rows of the form 2^r + 2 with r ≥ 3, and §5 reports a finite check through n = 20000.",
+    "revision": "3971802a4fa01d028f33bb948bf445e50f0ae163",
+    "sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb"
+  },
+  "source_digest": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb",
+  "sources": {
+    "README.md": {
+      "sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Algebra.IsPrimePow\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Defs\n\n/-- The largest prime power at most n, with prime base p and positive exponent e. -/\ndef chungMaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- Chung's central band with lower indices coprime to n. -/\ndef chungB1 (n P : ℕ) : Finset ℕ :=\n  ((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)\n\n/-- The extra q-adic valuation above n * p on the domain of the question. -/\ndef chungExtraValuation (n P p q : ℕ) : ℕ :=\n  padicValNat q ((chungB1 n P).gcd id) - padicValNat q (n * p)\n\n/-- Chung, arXiv:2612.11603v1, §5, page 11, Problem, third clause. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → n ≠ 6 → Even n → ¬ IsPrimePow n →\n    ∀ P p e : ℕ, chungMaxPrimePower n P p e →\n      (chungB1 n P).gcd id ≠ n * p →\n      ∀ q : ℕ, q.Prime → chungExtraValuation n P p q ≤ 2\n",
+    "state": "preparing",
+    "target_digest": "0286fb77cccc1dacec1c66be0081fc7d4130f406796bc93949186e3a75841e70"
+  },
+  "target_id": "proposition"
+}

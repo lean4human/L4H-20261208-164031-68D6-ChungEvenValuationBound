@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The row 2 is a prime power. At n = 6 the strict band with P = 5 admits no index coprime to 6, so the gcd is zero and its paper valuation is undefined.",
+      "clause": "eligible-even-rows",
+      "conclusion": "On this domain the third question imposes a valuation bound on the exceptional rows.",
+      "definitions": "Even n selects even row indices, and IsPrimePow is existence of a prime base and a positive exponent.",
+      "dependencies": "Mathlib supplies Even and IsPrimePow. Lemma 1.1 provides nonemptiness in the source interpretation.",
+      "hypotheses": "The Problem specifies even non-prime-powers. The standing restriction at the start of §3 is n > 2 and n ≠ 6.",
+      "nonvacuity": "The domain includes n = 10, and Lemma 1.1 gives an admissible index on every eligible row.",
+      "quantifiers": "Every natural row n is considered subject to the listed domain predicates.",
+      "scope_and_credit": "Chung states the standing domain on p. 4 and the even non-prime-power restriction on p. 11. He attributes Lemma 1.1 to Chiu et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum may itself have exponent 1. Exponent zero is excluded. The outer non-prime-power assumption makes P < n.",
+      "clause": "largest-prime-power",
+      "conclusion": "The chosen P sets the band, and the prime base p sets the baseline product np.",
+      "definitions": "chungMaxPrimePower implements the prime base, positive exponent, power identity, upper bound and universal maximality.",
+      "dependencies": "Uses natural exponentiation and Mathlib primality. The fixed upstream max_exists proves existence for n ≥ 2.",
+      "hypotheses": "The row index is at least 2, so some prime power is available.",
+      "nonvacuity": "The finite set of prime powers at most the row contains 2. Its maximum exists, and unique prime factorization fixes p and e.",
+      "quantifiers": "For any maximal witness P, p, e, maximality is tested against every prime base q and every positive exponent f with q^f ≤ n.",
+      "scope_and_credit": "Chung defines P on p. 2 and credits Granville for b(n) = n − P. The pinned TrureTuring module supplies an independently checked equivalent Lean predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both band endpoints are excluded. Finset.gcd returns zero for the empty set, matching the paper convention.",
+      "clause": "central-coprime-gcd",
+      "conclusion": "The resulting finite gcd is G(n). Repeated coefficient values have the same contribution to the gcd as a single occurrence.",
+      "definitions": "The paper sets b(n) = n − P and B₁(n) to the coprime part of the central band. Lean takes the image under Nat.choose n and computes its finite gcd with id.",
+      "dependencies": "Uses Finset.range, filter, image, Nat.Coprime, Nat.choose and Finset.gcd. The band agrees definitionally with the fixed upstream B1.",
+      "hypotheses": "P ≤ n gives exact natural subtraction. The inequalities imply 0 < k < P ≤ n, so the Lean range contains every eligible integer index.",
+      "nonvacuity": "Lemma 1.1 gives an admissible index and each in-range coefficient is positive, hence G(n) > 0.",
+      "quantifiers": "The set image ranges over all lower indices satisfying the strict inequalities and coprimality.",
+      "scope_and_credit": "Chung defines the band and the three families in §1, pp. 2–3. The target uses the B₁ family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = p the baseline includes the extra factor p. At q ≠ p it is the valuation of n. The q-quantifier includes primes outside the support of np.",
+      "clause": "extra-valuation",
+      "conclusion": "The natural subtraction agrees with the ordinary difference because the numerator valuation is at least the baseline valuation.",
+      "definitions": "padicValNat computes the exponent of the prime in each positive argument. The difference is measured above the valuation of n times p.",
+      "dependencies": "Uses Mathlib padicValNat. The source justifies nonnegativity by Corollary 3.6.",
+      "hypotheses": "Lemma 1.1 gives G(n) > 0, the prime base gives np > 0, and Corollary 3.6 gives np ∣ G(n).",
+      "nonvacuity": "For n = 10, P = 9, p = 3 and q = 2 the valuations of G(n) = 120 and np = 30 are 3 and 1.",
+      "quantifiers": "The formula applies to each prime q independently and uses the same maximal witness and row gcd.",
+      "scope_and_credit": "Chung introduces the difference for q ∣ n in Theorem 4.3 and explicitly asks the bound for every prime in the third question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with 2 is allowed. Rows with G(n) = np have zero excess and lie outside the stated exceptional domain.",
+      "clause": "uniform-upper-bound",
+      "conclusion": "The positive proposition states δ_q(n) ≤ 2. A solution may prove the proposition or its negation.",
+      "definitions": "The antecedent G(n) ≠ np selects exceptional rows. The conclusion uses the extra valuation defined in the preceding clause.",
+      "dependencies": "The gcd valuation is the minimum over the nonempty band. The universal claim requires a witness at most the baseline plus 2 for every eligible row and prime, or a violating row and prime for a disproof.",
+      "hypotheses": "The frozen target combines the standing domain, the exact maximum, exceptionality and primality of q.",
+      "nonvacuity": "At n = 10 the gcd is 120, the product is 30 and the excess at q = 2 attains 2.",
+      "quantifiers": "For every eligible exceptional even row and maximal witness, the same inclusive upper bound holds for all prime q.",
+      "scope_and_credit": "Chan-Liang Chung posed the third clause in arXiv:2612.11603v1, §5, p. 11. Theorem 4.5 treats the power-of-two-plus-two family and §5 reports a bounded computation. TrureTuring’s neighboring results cover infinitude of even exceptions and the odd-row Conjecture 5.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2ffacadbbce38cfb099334f877c3e20ee87bf3c37ff2efbe67f7f9e6cea4556",
+  "repository": "lean4human/L4H-20261208-164031-68D6-ChungEvenValuationBound",
+  "reviewer_operation": "site-review-Nb-vIw4_1wJDA30Gs54L9wvrI6qZaphQWzo9WhLMVN4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, the submitted Chinese statement and the fixed Lean target express the same bound as the third question in §5, p. 11 of arXiv:2612.11603v1. Section 3 supplies the n > 2, n ≠ 6 domain and Lemma 1.1 gives a nonempty band of positive coefficients. Section 1 fixes the largest prime power and both strict endpoints. Corollary 3.6 makes the ordinary valuation difference nonnegative for every prime and hence equal to Lean natural subtraction. The displayed exceptional-row antecedent and universal prime quantifier reproduce the third clause. The attribution to Chan-Liang Chung and the 2026 source date agree with the title page. Theorem 4.5 and the reported computation leave the universal question open in v1.",
+  "source_digest": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb",
+  "target_id": "proposition"
+}

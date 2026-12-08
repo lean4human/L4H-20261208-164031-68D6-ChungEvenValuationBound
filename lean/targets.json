@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-164031-68D6-ChungEvenValuationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n>2$ be an even integer with $n\\ne 6$ and suppose $n$ is not a prime power. Let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$. Set\n\n$$B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\},\\qquad G(n)=\\gcd B_1(n).$$\n\nFor every prime $q$, let $\\nu_q(m)$ be the exponent of $q$ in the positive integer $m$, and set\n\n$$\\delta_q(n)=\\nu_q(G(n))-\\nu_q(np).$$\n\nIf $G(n)\\ne np$, is $\\delta_q(n)\\le 2$ for every prime $q$?",
+          "title": "Chung’s extra valuation bound for exceptional even rows",
+          "value": "By Corollary 3.6, the bound asks whether the quotient G(n)/(np) is cube-free for every exceptional even row."
+        },
+        "zh": {
+          "statement": "设 $n>2$ 为偶整数，$n\\ne 6$，且 $n$ 不是素数幂。设 $P=p^e$ 为不超过 $n$ 的最大素数幂，其中 $p$ 为素数，$e\\ge 1$。定义\n\n$$B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\},\\qquad G(n)=\\gcd B_1(n).$$\n\n对每个素数 $q$，以 $\\nu_q(m)$ 表示正整数 $m$ 的素因子 $q$ 的指数，并定义\n\n$$\\delta_q(n)=\\nu_q(G(n))-\\nu_q(np).$$\n\n若 $G(n)\\ne np$，是否对每个素数 $q$ 都有 $\\delta_q(n)\\le 2$？",
+          "title": "Chung 关于偶数异常行的额外赋值上界问题",
+          "value": "由推论 3.6，这个上界等价于问每个偶数异常行的整数商 G(n)/(np) 是否都不含素数的三次幂因子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "arXiv:2612.11603v1, §5, p. 11, unnumbered Problem, third question",
+        "path": "README.md",
+        "prior_credit": "Chung asks the question and gives the baseline divisibility in Corollary 3.6. Theorem 4.5 gives an exact 2-adic valuation for rows of the form 2^r + 2 with r ≥ 3, and §5 reports a finite check through n = 20000.",
+        "revision": "3971802a4fa01d028f33bb948bf445e50f0ae163",
+        "sha256": "1132315bf9a83e7106244045874a1d101391ca1bdbb96969e63c45eaee63e2eb"
+      },
+      "state": "preparing",
+      "target_digest": "0286fb77cccc1dacec1c66be0081fc7d4130f406796bc93949186e3a75841e70"
+    }
+  }
 }
